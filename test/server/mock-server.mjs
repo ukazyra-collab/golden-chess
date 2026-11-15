@@ -454,6 +454,7 @@ const server = http.createServer(async (req, res) => {
       out.kinds7 = {}; act.filter((a) => a.day > day(t - 7 * 86400000)).forEach((a) => a.kinds.forEach((k) => { out.kinds7[k] = (out.kinds7[k] || 0) + 1; }));
     }
     else if (b.op === 'house') out = [...db.house.values()].map(clone);
+    else if (b.op === 'pushtokens') out = [...(db.pushTokens || new Map()).values()].map(clone); // the phones' push addresses
     else if (b.op === 'activity') out = [...(db.activity || new Map()).values()].filter((a) => !b.uid || a.user_id === b.uid).map(clone); // the day log: { uid }
     else if (b.op === 'outbox') out = accounts.outbox.filter((m) => !b.to || m.to === b.to);
     else if (b.op === 'addgames') {

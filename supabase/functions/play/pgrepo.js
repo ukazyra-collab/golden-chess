@@ -117,6 +117,12 @@ export function createPgRepo(sql) {
     async deleteSeek(uid) {
       await sql`delete from public.seeks where user_id = ${uid}`;
     },
+    // pushes (supabase/migrations/20261115090808_push_tokens.sql): the phone's address, with the player who has it now
+    async savePushToken(uid, platform, token, on) {
+      if (!UUID.test(String(uid))) return;
+      await sql`insert into public.push_tokens (token, user_id, platform, active) values (${token}, ${uid}, ${platform}, ${on})
+        on conflict (token) do update set user_id = excluded.user_id, platform = excluded.platform, active = excluded.active, updated_at = now(), gone_at = null`;
+    },
     // the app opened (hello): the player is around
     async touchSeen(uid) {
       if (!UUID.test(String(uid))) return;

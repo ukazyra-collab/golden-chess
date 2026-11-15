@@ -30,6 +30,7 @@ if (PG) {
   const { setupPg } = await import('./pg-harness.mjs');
   ({ repo, inspect, cleanup, pg } = await setupPg([A, B, C, D, H, E, F, G, M1, M2, M3, X1, X2]));
   inspect.activity = async (uid) => (await pg.query('select platform, kinds from public.activity where user_id = $1', [uid])).rows;
+  inspect.pushTokens = async () => (await pg.query('select token, user_id, platform, active, gone_at from public.push_tokens order by created_at')).rows;
   inspect.blurs = async (gid) => (await pg.query('select user_id, ply, n, away_ms from public.fair_blurs where game_id = $1', [gid])).rows;
   inspect.houseGame = async () => (await pg.query('select id from public.games where house is not null limit 1')).rows[0]?.id;
   inspect.makeAdmin = (uid) => pg.query('insert into public.admins (user_id) values ($1) on conflict do nothing', [uid]);
@@ -50,6 +51,7 @@ if (PG) {
   repo = m.repo;
   inspect = { profiles: async () => [...m.db.profiles.values()], ratings: async () => [...m.db.ratings.values()], game: async (id) => m.db.games.get(id),
     activity: async (uid) => [...(m.db.activity || new Map()).values()].filter((x) => x.user_id === uid),
+    pushTokens: async () => [...(m.db.pushTokens || new Map()).values()],
     blurs: async (gid) => m.db.blurs.filter((x) => x.game_id === gid), houseGame: async () => [...m.db.games.values()].find((g) => g.house)?.id,
     makeAdmin: async (uid) => m.db.admins.add(uid) };
   addHouse = async (o) => m.addHouse(o);
@@ -630,6 +632,22 @@ await ok(A, { action: 'act', what: 'remind', platform: 'ios' });
 { const act = await inspect.activity(A);
   check('act: reminders on noted once in the day\'s row', act.length === 1 && act[0].kinds.join() === 'open,bot,remind', act); }
 await ok(B, { action: 'hello', platform: 'android', rem: 'yes' });
+// pushes (the app from 1.6): the phone's address kept with the player who has it now; off when the reminders are off
+await ok(A, { action: 'push_token', push: 'apns0123456789abcdef', platform: 'ios' });
+await ok(A, { action: 'push_token', push: 'apns0123456789abcdef', platform: 'ios' });
+{ const t = await inspect.pushTokens();
+  check('push: one row a phone, with its player, on', t.length === 1 && t[0].user_id === A && t[0].platform === 'ios' && t[0].active === true && !t[0].gone_at, t); }
+await ok(B, { action: 'push_token', push: 'apns0123456789abcdef', platform: 'ios' });
+{ const t = await inspect.pushTokens();
+  check('push: a phone signed in with another account goes with it', t.length === 1 && t[0].user_id === B, t); }
+await ok(B, { action: 'push_token', push: 'apns0123456789abcdef', platform: 'ios', on: false });
+{ const t = await inspect.pushTokens();
+  check('push: reminders off, the address is off', t.length === 1 && t[0].active === false, t); }
+for (const bad of [{ push: '', platform: 'ios' }, { push: 'x y', platform: 'android' }, { push: 'a'.repeat(4097), platform: 'android' }, { push: 'fcm:abc', platform: 'web' }, { push: "x');drop table profiles;--", platform: 'ios' }, { platform: 'ios' }]) {
+  r = await call(A, Object.assign({ action: 'push_token' }, bad));
+  check('push: refused ' + JSON.stringify(bad).slice(0, 50), r.body.error === 'bad_token', r.body);
+}
+
 { const act = await inspect.activity(B);
   check('act: only a real yes counts as reminders on', act.every((x) => !x.kinds.includes('remind')), act); }
 

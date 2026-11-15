@@ -61,7 +61,8 @@ window.__phone = { pending: {}, shown: [], cleared: 0 };
   window.Capacitor = {
     isNativePlatform: function () { return true; },
     getPlatform: function () { return plat(); },
-    isPluginAvailable: function (p) { return ['App', 'SplashScreen', 'StatusBar', 'Share', 'Browser', 'Haptics', 'LocalNotifications'].indexOf(p) >= 0; },
+    // (test.push: the app from 1.6, with the push plugin)
+    isPluginAvailable: function (p) { return ['App', 'SplashScreen', 'StatusBar', 'Share', 'Browser', 'Haptics', 'LocalNotifications'].concat(localStorage.getItem('test.push') ? ['PushNotifications'] : []).indexOf(p) >= 0; },
     nativePromise: function (plugin, method, opts) {
       var seen = plat() === 'ios' ? (opts || {}) : JSON.parse(JSON.stringify(opts || {}));
       window.__capCalls.push([plugin, method, JSON.parse(JSON.stringify(opts || {}))]);
@@ -76,10 +77,13 @@ window.__phone = { pending: {}, shown: [], cleared: 0 };
         return Promise.resolve({ notifications: (seen.notifications || []).map(function (n) { return { id: n.id }; }) });
       }
       if (plugin === 'LocalNotifications' && method === 'removeAllDeliveredNotifications') { window.__phone.cleared++; window.__phone.shown = []; return Promise.resolve({}); }
+      // the store gives the phone's address for pushes a moment after register
+      if (plugin === 'PushNotifications' && method === 'register') { setTimeout(function () { window.__capFire('PushNotifications.registration', { value: 'fcm-TEST_token:123' }); }, 50); return Promise.resolve({}); }
       return Promise.resolve({});
     },
     addListener: function (plugin, ev, cb) { var k = plugin + '.' + ev; (window.__capListeners[k] = window.__capListeners[k] || []).push(cb); return { remove: function () {} }; }
   };
+  window.__capFire = function (k, d) { (window.__capListeners[k] || []).forEach(function (cb) { cb(d); }); return (window.__capListeners[k] || []).length; };
 })();
 """
 
@@ -322,6 +326,27 @@ async def main():
             ctx = await br.new_context(viewport={'width': 1280, 'height': 800})
             G = await open_page(ctx, 'G4')
             ok('website on a computer: no bar', await G.evaluate(strip) is None)
+            await ctx.close()
+
+            # ================= 7. the app from 1.6 (the push plugin), notifications allowed: the phone's address goes to
+            # the server with the reminders' yes, off with the reminders; a tap on a push opens its tab
+            ctx = await br.new_context(**phone)
+            H = await open_page(ctx, 'H', native=True, store={'test.perm': 'granted', 'test.push': '1'})
+            got = await wait_for(H, '__capCalls.some(c => c[0] === "PushNotifications" && c[1] === "register")', 5000)
+            ok('app 1.6: reminders on, the phone registers for pushes', got and await H.evaluate('__gc.settings.reminders === true'))
+            uidH = await wait_for(H, '!!(__gc.me && __gc.me.uid)', 8000) and await H.evaluate('__gc.me.uid')
+            await wait_for(H, 'true', 600)
+            toks = [t for t in admin('pushtokens') if t['user_id'] == uidH] if uidH else []
+            ok('app 1.6: the address is with the server (a guest session opened for it), on', len(toks) == 1 and toks[0]['token'] == 'fcm-TEST_token:123' and toks[0]['platform'] == 'android' and toks[0]['active'] is True, [uidH, toks])
+            await H.evaluate('__gc.closeDialog(); __gc.showSettings()')
+            await wait_for(H, '!!document.getElementById("set-reminders")', 4000)
+            await H.click('#set-reminders')
+            await wait_for(H, 'true', 800)
+            toks = [t for t in admin('pushtokens') if t['user_id'] == uidH] if uidH else []
+            ok('app 1.6: reminders off in Settings, the address is off', await H.evaluate('__gc.settings.reminders === false') and len(toks) == 1 and toks[0]['active'] is False, toks)
+            await H.evaluate('__gc.closeDialog(); __gc.go("play")'); await H.wait_for_timeout(300)
+            n = await H.evaluate('__capFire("PushNotifications.pushNotificationActionPerformed", { actionId: "tap", notification: { data: { go: "learn", kind: "owner" } } })')
+            ok('app 1.6: a tap on a push opens the tab it names', n >= 1 and await wait_for(H, 'location.hash === "#learn"', 3000), await H.evaluate('location.hash'))
             await ctx.close()
             await br.close()
     finally:

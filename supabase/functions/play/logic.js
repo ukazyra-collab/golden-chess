@@ -272,6 +272,18 @@ export function createLogic(opts) {
     return { ok: true };
   };
 
+  // the phone's address for pushes (the app from 1.6), kept with the player who has it now (a phone signed in with
+  // another account moves to it); on: false when the reminders were turned off in Settings
+  A.push_token = async (uid, b) => {
+    // (push: the address; the body's token is the caller's sign-in)
+    const token = typeof b.push === 'string' ? b.push.trim() : '';
+    const plat = b.platform === 'ios' || b.platform === 'android' ? b.platform : null;
+    if (!plat || !token || token.length > 4096 || !/^[A-Za-z0-9:_.-]+$/.test(token)) throw new Fail('bad_token');
+    if (!repo.savePushToken) throw new Fail('unsupported');
+    await repo.savePushToken(uid, plat, token, b.on !== false);
+    return { ok: true };
+  };
+
   // the player's language and time zone (emails in their language, at a sensible hour) and their yes / no to emails
   // about their games (a saved account only: a guest has no address)
   A.prefs = async (uid, b, caller) => {

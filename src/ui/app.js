@@ -2304,8 +2304,8 @@
     if (hapticsAvailable()) sw(T('haptics'), 'haptics', function () { if (settings.haptics) haptic('found'); }, 'set-haptics');
     if (Track.live) sw(T('usageStats'), 'stats', function () { Track.setOn(settings.stats); }, 'set-stats');
     if (remindersAvailable()) sw(T('reminders'), 'reminders', function () {
-      if (settings.reminders && NATIVE.on && NATIVE.has('LocalNotifications')) NATIVE.call('LocalNotifications', 'requestPermissions').then(function (p) { if (!p || p.display !== 'granted') { settings.reminders = false; saveSettings(); } else noteAct('remind'); planReminders(); }, function () { /* refused */ });
-      else planReminders();
+      if (settings.reminders && NATIVE.on && NATIVE.has('LocalNotifications')) NATIVE.call('LocalNotifications', 'requestPermissions').then(function (p) { if (!p || p.display !== 'granted') { settings.reminders = false; saveSettings(); } else noteAct('remind'); planReminders(); pushSync(); }, function () { /* refused */ });
+      else { planReminders(); pushSync(); }
       Track.event('reminders', { on: !!settings.reminders, reason: 'settings' });
     }, 'set-reminders');
     if (mailOn() && me && !me.guest) emailSwitch(card);
@@ -2774,12 +2774,42 @@
         req.then(function (p) { settings.reminders = !!p && p.display === 'granted'; }, function () { settings.reminders = false; }).then(function () {
           saveSettings(); planReminders(); Track.event('reminders', { on: !!settings.reminders, reason: reason });
           if (settings.reminders) noteAct('remind');
+          pushSync();
         });
       }));
       var later = h('button', { type: 'button', class: 'linkbtn center', id: 'btn-remind-later' }, esc(T('notNowBtn')));
       later.addEventListener('click', function () { closeDialog(); Track.event('reminders_later', { reason: reason }); });
       card.appendChild(later);
     }, first ? { arm: 700 } : null);
+  }
+  // ---- pushes (the app from 1.6: the PushNotifications plugin): messages sent through the stores. The phone's address
+  // goes to the server with the reminders' yes (the same permission: notifications allowed), so a guest without an
+  // account is reached too (the app opens a guest session for it); reminders off in Settings: the address is off. A tap
+  // opens the tab the message names.
+  var pushHeard = false;
+  function pushSync() {
+    if (!NATIVE.on || !NATIVE.has('PushNotifications') || !NETCFG) return;
+    if (!pushHeard) {
+      pushHeard = true;
+      NATIVE.listen('PushNotifications', 'registration', function (t) { pushTell(t && t.value, true); });
+      NATIVE.listen('PushNotifications', 'pushNotificationActionPerformed', function (e) {
+        var d = (e && e.notification && e.notification.data) || {}, v = d.go;
+        Track.event('push_open', { kind: d.kind || '' });
+        if (v && allowed(v) && !liveOnlineGame() && curView !== 'game') go(v);
+      });
+    }
+    if (settings.reminders === true) NATIVE.call('PushNotifications', 'register').catch(function () { /* no address this time */ });
+    else { var had = load('pushTok', null); if (had && had.on) pushTell(had.t, false); }
+  }
+  // the address told to the server (again once a week, and whenever it or the yes changes)
+  function pushTell(t, on) {
+    if (typeof t !== 'string' || !t || t.length > 4096) return;
+    var had = load('pushTok', null);
+    if (had && had.t === t && had.on === on && Date.now() - (had.at || 0) < 7 * 864e5) return;
+    ensureNet().then(function () { return net.call('push_token', { push: t, platform: NATIVE.platform, on: on }); }).then(function () {
+      save('pushTok', { t: t, on: on, at: Date.now() });
+      Track.event('push_token', { on: on });
+    }, function () { /* told next time */ });
   }
   // ---- the prototype's preview (dist/proto.html only): made-up days to see each new screen without waiting for them
   function protoTour() {
@@ -7255,12 +7285,13 @@
     noteVisit();
     clearShownReminders();
     setTimeout(planReminders, 1500);
+    setTimeout(pushSync, 1800); // (the app from 1.6: the phone's address for pushes, when the reminders are on)
     // notifications already allowed on this phone (Android 12 and older allow them unless turned off): the reminders
     // are on without an ask; Settings turns them off. Not asked yet: asked as the app opens (firstRemindAsk)
     if (NATIVE.on && NATIVE.has('LocalNotifications') && settings.reminders == null) {
       NATIVE.call('LocalNotifications', 'checkPermissions').then(function (p) {
         if (settings.reminders != null || !p) return;
-        if (p.display === 'granted') { settings.reminders = true; saveSettings(); planReminders(); Track.event('reminders', { on: true, reason: 'allowed' }); noteAct('remind'); return; }
+        if (p.display === 'granted') { settings.reminders = true; saveSettings(); planReminders(); Track.event('reminders', { on: true, reason: 'allowed' }); noteAct('remind'); pushSync(); return; }
         if (p.display === 'prompt' || p.display === 'prompt-with-rationale') firstRemindAsk();
       }, function () { /* asked after a game instead */ });
     }

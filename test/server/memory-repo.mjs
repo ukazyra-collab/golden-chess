@@ -239,6 +239,11 @@ export function createMemoryRepo(now) {
       db.activity.set(key, row);
     },
     async touchSeen(uid) { const p = db.profiles.get(uid); if (p) p.last_seen = iso(now()); },
+    async savePushToken(uid, platform, token, on) {
+      db.pushTokens = db.pushTokens || new Map();
+      const had = db.pushTokens.get(token);
+      db.pushTokens.set(token, { token, user_id: uid, platform, active: !!on, created_at: had ? had.created_at : iso(now()), updated_at: iso(now()), gone_at: null });
+    },
     async lobby() {
       const t = now(), fresh = (x) => x && t - Date.parse(x) < 5 * 60000;
       const seeks = [...db.seeks.values()].filter((s) => t - s.updated < 30000);
