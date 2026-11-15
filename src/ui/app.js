@@ -188,7 +188,7 @@
       allSolved: 'All solved. Now try it in a real game.', rulesH: 'All the rules', premoveRule: 'You can queue the Joker Move as a premove too.', playNow: 'Play now',
       navBots: 'Bots', easier: 'Easier', stronger: 'Stronger', yourColor: 'Your pieces', botOpp: 'vs {name}', unfinished: 'Game in progress',
       thinkingName: '{name} is thinking', playMain: 'Play', playFriendShort: 'Play a friend', playBotShort: 'Play a bot', friendT: 'Play a friend',
-      friendLink: 'Invite a friend', friendLinkSub: 'Online. You get a 4-digit code for your friend', gcodeT: 'Your game code', gcodeSub: 'Tell your friend this code. The game starts when they enter it.', copyCode: 'Copy code', codeCopied: 'Code copied', shareCodeText: 'Play Joker Chess with me. Game code: {code}', joinCode: 'Join by code', joinCodeSub: 'Enter the 4 digits your friend tells you', noCode: 'No game with this code. Check the digits with your friend.', codeOpenT: 'Your game code: {code}', inviteKept: 'The code stays open. When your friend enters it, the game starts.', inviteOpenT: 'Your invite link is open', inviteOpenSub: 'Waiting for your friend', showLink: 'Show code', inviteGone: 'This invite was cancelled. Ask your friend for a new link.', joinLink: 'Join by link', joinLinkSub: 'Paste the link a friend sent you', joinPh: 'Paste the invite link', joinGo: 'Join the game', joinBad: 'That doesn\'t look like an invite link', appAskT: 'Play this game in the app?', appAskSub: 'If you have Joker Chess installed, the game opens there.', openApp: 'Open in the app', playHere: 'Play here in the browser', noAppT: 'No app yet? Get it, then open the link again.', getApp: 'Get the app',
+      friendLink: 'Invite a friend', friendLinkSub: 'Online. You get a 4-digit code for your friend', gcodeT: 'Your game code', gcodeSub: 'Tell your friend this code. The game starts when they enter it.', copyCode: 'Copy code', codeCopied: 'Code copied', shareCodeText: 'Play Joker Chess with me. Game code: {code}', joinCode: 'Join by code', joinCodeSub: 'Enter the 4 digits your friend tells you', noCode: 'No game with this code. Check the digits with your friend.', codeOpenT: 'Your game code: {code}', inviteKept: 'The code stays open. When your friend enters it, the game starts.', inviteOpenT: 'Your invite link is open', inviteOpenSub: 'Waiting for your friend', showLink: 'Show code', inviteGone: 'This invite was cancelled. Ask your friend for a new link.', joinLink: 'Join by link', joinLinkSub: 'Paste the link a friend sent you', joinPh: 'Paste the invite link', joinGo: 'Join the game', joinBad: 'That doesn\'t look like an invite link', appAskT: 'Play this game in the app?', appAskSub: 'If you have Joker Chess installed, the game opens there.', openApp: 'Open in the app', playHere: 'Play here in the browser', noAppT: 'No app yet? Get it, then open the link again.', getApp: 'Get the app', stripAndroid: 'Free on Google Play', stripIos: 'Free on the App Store', stripGetAndroid: 'Install', stripGetIos: 'Get',
       friendHere: 'On this device', friendHereSub: 'Take turns on one screen', signInFree: 'Online play needs a free sign-in: email or Google', signInFreeApple: 'Online play needs a free sign-in: email, Apple or Google', signInFreeEmail: 'Online play needs a free sign-in by email',
       passPlayLong: 'Two players on one device', learnCta: 'Play a bot', botScore: 'Your score: {w} won, {d} drawn, {l} lost', botNoGames: 'You haven’t played {name} yet',
       againBot: 'Play again',
@@ -400,7 +400,7 @@
       allSolved: 'Все решены. Теперь попробуй в настоящей партии.', rulesH: 'Все правила', premoveRule: 'Джокер можно поставить и премувом.', playNow: 'Играть',
       navBots: 'Боты', easier: 'Полегче', stronger: 'Посильнее', yourColor: 'Ваш цвет', botOpp: 'соперник: {name}', unfinished: 'Партия идёт',
       thinkingName: '{name} думает', playMain: 'Играть', playFriendShort: 'Играть с другом', playBotShort: 'Играть с ботом', friendT: 'Игра с другом',
-      friendLink: 'Пригласить друга', friendLinkSub: 'Онлайн. Вы получите код из 4 цифр для друга', gcodeT: 'Код партии', gcodeSub: 'Скажите другу этот код. Партия начнётся, когда он его введёт.', copyCode: 'Скопировать код', codeCopied: 'Код скопирован', shareCodeText: 'Сыграем в Joker Chess. Код партии: {code}', joinCode: 'Войти по коду', joinCodeSub: 'Введите 4 цифры, которые назвал друг', noCode: 'Партии с таким кодом нет. Сверьте цифры с другом.', codeOpenT: 'Код вашей партии: {code}', inviteKept: 'Код остаётся открытым. Когда друг введёт его, партия начнётся.', inviteOpenT: 'Ваша ссылка-приглашение открыта', inviteOpenSub: 'Ждём друга', showLink: 'Показать код', inviteGone: 'Это приглашение отменено. Попросите у друга новую ссылку.', joinLink: 'Войти по ссылке', joinLinkSub: 'Вставьте ссылку, которую прислал друг', joinPh: 'Вставьте ссылку-приглашение', joinGo: 'Войти в партию', joinBad: 'Это не похоже на ссылку-приглашение', appAskT: 'Сыграть в приложении?', appAskSub: 'Если Joker Chess установлен, партия откроется в нём.', openApp: 'Открыть в приложении', playHere: 'Играть здесь, в браузере', noAppT: 'Приложения ещё нет? Скачайте его и откройте ссылку снова.', getApp: 'Скачать приложение',
+      friendLink: 'Пригласить друга', friendLinkSub: 'Онлайн. Вы получите код из 4 цифр для друга', gcodeT: 'Код партии', gcodeSub: 'Скажите другу этот код. Партия начнётся, когда он его введёт.', copyCode: 'Скопировать код', codeCopied: 'Код скопирован', shareCodeText: 'Сыграем в Joker Chess. Код партии: {code}', joinCode: 'Войти по коду', joinCodeSub: 'Введите 4 цифры, которые назвал друг', noCode: 'Партии с таким кодом нет. Сверьте цифры с другом.', codeOpenT: 'Код вашей партии: {code}', inviteKept: 'Код остаётся открытым. Когда друг введёт его, партия начнётся.', inviteOpenT: 'Ваша ссылка-приглашение открыта', inviteOpenSub: 'Ждём друга', showLink: 'Показать код', inviteGone: 'Это приглашение отменено. Попросите у друга новую ссылку.', joinLink: 'Войти по ссылке', joinLinkSub: 'Вставьте ссылку, которую прислал друг', joinPh: 'Вставьте ссылку-приглашение', joinGo: 'Войти в партию', joinBad: 'Это не похоже на ссылку-приглашение', appAskT: 'Сыграть в приложении?', appAskSub: 'Если Joker Chess установлен, партия откроется в нём.', openApp: 'Открыть в приложении', playHere: 'Играть здесь, в браузере', noAppT: 'Приложения ещё нет? Скачайте его и откройте ссылку снова.', getApp: 'Скачать приложение', stripAndroid: 'Бесплатно в Google Play', stripIos: 'Бесплатно в App Store', stripGetAndroid: 'Скачать', stripGetIos: 'Загрузить',
       friendHere: 'На одном устройстве', friendHereSub: 'Ходите по очереди на одном экране', signInFree: 'Для игры онлайн нужен вход по почте или через Google, это бесплатно', signInFreeApple: 'Для игры онлайн нужен вход по почте, через Apple или Google, это бесплатно', signInFreeEmail: 'Для игры онлайн нужен вход по почте, это бесплатно',
       passPlayLong: 'Вдвоём на одном устройстве', learnCta: 'Сыграть с ботом', botScore: 'Ваш счёт: побед {w}, ничьих {d}, поражений {l}', botNoGames: 'Вы ещё не играли с этим ботом',
       againBot: 'Ещё партия',
@@ -1964,11 +1964,18 @@
   }
 
   // ------------------------------------------------------------------ dialogs
-  function openDialog(build) {
+  // opts.arm (ms): a sheet that opens by itself takes no tap at first, so a tap meant for the screen under it is neither
+  // an answer nor a close
+  function openDialog(build, opts) {
     closeDialog();
     clearTimeout(toastTimer); $('toast').className = 'toast';
     var veil = document.createElement('div'); veil.className = 'veil';
     var card = document.createElement('div'); card.className = 'sheetdlg'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true');
+    if (opts && opts.arm) {
+      var armAt = Date.now() + opts.arm;
+      var hold = function (e) { if (Date.now() < armAt) { e.preventDefault(); e.stopImmediatePropagation(); } };
+      ['pointerdown', 'pointerup', 'click'].forEach(function (t) { veil.addEventListener(t, hold, true); });
+    }
     card.appendChild(sheetHandle(card));
     veil.appendChild(card);
     veil.addEventListener('pointerdown', function (e) { if (e.target === veil) closeDialog(); });
@@ -2297,7 +2304,7 @@
     if (hapticsAvailable()) sw(T('haptics'), 'haptics', function () { if (settings.haptics) haptic('found'); }, 'set-haptics');
     if (Track.live) sw(T('usageStats'), 'stats', function () { Track.setOn(settings.stats); }, 'set-stats');
     if (remindersAvailable()) sw(T('reminders'), 'reminders', function () {
-      if (settings.reminders && NATIVE.on && NATIVE.has('LocalNotifications')) NATIVE.call('LocalNotifications', 'requestPermissions').then(function (p) { if (!p || p.display !== 'granted') { settings.reminders = false; saveSettings(); } planReminders(); }, function () { /* refused */ });
+      if (settings.reminders && NATIVE.on && NATIVE.has('LocalNotifications')) NATIVE.call('LocalNotifications', 'requestPermissions').then(function (p) { if (!p || p.display !== 'granted') { settings.reminders = false; saveSettings(); } else noteAct('remind'); planReminders(); }, function () { /* refused */ });
       else planReminders();
       Track.event('reminders', { on: !!settings.reminders, reason: 'settings' });
     }, 'set-reminders');
@@ -2730,18 +2737,30 @@
       }) });
     }).catch(function () { /* the plugin refused: no reminders this time */ });
   }
-  // asked at a good moment (after a finished game, a solved daily puzzle), at most three times, two days apart
+  // asked as the app opens (the first time), then at a good moment (after a finished game, a solved daily puzzle), at
+  // most three times, two days apart; "Not now" at the opening is asked again after the next finished game
   function remindAskDue() {
     if (!remindersAvailable() || settings.reminders != null) return false;
     var a = load('remindAsk', { n: 0, at: 0 });
+    if (a.first && a.n === 1) return true;
     return a.n < 3 && Date.now() - a.at > 2 * 864e5;
+  }
+  // the first ask: as the opening scene ends, before the player has touched anything (the app's first launch, or the
+  // first one with this ask). Something else on screen (an invite, a sheet, a game): left to the ask after a game
+  function firstRemindAsk() {
+    if (window.__gcNoAsk || load('remindAsk', { n: 0, at: 0 }).n > 0) return;
+    whenIntroOver(function () {
+      if (currentDialog || curView === 'game' || liveOnlineGame() || settings.reminders != null) return;
+      askReminders('first');
+    });
   }
   function askReminders(reason, force) {
     if (!remindersAvailable() || (settings.reminders != null && !force) || currentDialog) return;
     if (!force && !remindAskDue()) return;
-    askedNow();
+    var first = reason === 'first';
+    if (!first) askedNow(); // (the opening ask leaves the ask after the first game its turn)
     var a = load('remindAsk', { n: 0, at: 0 });
-    save('remindAsk', { n: a.n + 1, at: Date.now() });
+    save('remindAsk', { n: a.n + 1, at: Date.now(), first: a.first || first || undefined });
     Track.event('reminders_ask', { reason: reason });
     openDialog(function (card) {
       currentDialog.dataset.kind = 'remind';
@@ -2754,12 +2773,13 @@
         var req = NATIVE.on && NATIVE.has('LocalNotifications') ? NATIVE.call('LocalNotifications', 'requestPermissions') : Promise.resolve({ display: 'granted' });
         req.then(function (p) { settings.reminders = !!p && p.display === 'granted'; }, function () { settings.reminders = false; }).then(function () {
           saveSettings(); planReminders(); Track.event('reminders', { on: !!settings.reminders, reason: reason });
+          if (settings.reminders) noteAct('remind');
         });
       }));
       var later = h('button', { type: 'button', class: 'linkbtn center', id: 'btn-remind-later' }, esc(T('notNowBtn')));
       later.addEventListener('click', function () { closeDialog(); Track.event('reminders_later', { reason: reason }); });
       card.appendChild(later);
-    });
+    }, first ? { arm: 700 } : null);
   }
   // ---- the prototype's preview (dist/proto.html only): made-up days to see each new screen without waiting for them
   function protoTour() {
@@ -4619,7 +4639,7 @@
     if (!NETCFG) return Promise.reject(new Error('offline'));
     if (netReady) return netReady;
     try { getClient(); } catch (e) { return Promise.reject(e); }
-    netReady = net.ready().then(function () { return Promise.all([net.call('hello', { platform: NATIVE.platform }), net.account().catch(function () { return null; })]); }).then(function (rr) {
+    netReady = net.ready().then(function () { return Promise.all([net.call('hello', helloBody()), net.account().catch(function () { return null; })]); }).then(function (rr) {
       var r = rr[0], a = rr[1];
       me = { uid: net.uid, profile: r.profile, ratings: {}, email: a && a.email || null, guest: !a || a.guest, gname: a && a.gname || '', admin: !!r.admin, fair: !!r.fair, mail: !!r.mail, prog: !!r.prog, pro: r.pro || null, proc: !!r.proc, iap: !!r.iap };
       noteAvatars([r.profile]);
@@ -4633,6 +4653,8 @@
     netReady.catch(function () { netReady = null; });
     return netReady;
   }
+  // hello: the platform, and in the app whether its reminders are on (the owner's count of players the phone reminds)
+  function helloBody() { return NATIVE.on && settings.reminders === true ? { platform: NATIVE.platform, rem: true } : { platform: NATIVE.platform }; }
   // the day log (the owner's retention numbers): what a player with an account did today, each kind once a day
   function noteAct(kind) {
     if (!NETCFG || !hasNetSession()) return;
@@ -4643,7 +4665,7 @@
   }
   function refreshMe() {
     if (!net || !me) return Promise.resolve();
-    return Promise.all([net.call('hello', { platform: NATIVE.platform }), net.account().catch(function () { return null; })]).then(function (rr) {
+    return Promise.all([net.call('hello', helloBody()), net.account().catch(function () { return null; })]).then(function (rr) {
       var r = rr[0], a = rr[1];
       me.profile = r.profile; me.ratings = {}; (r.ratings || []).forEach(function (x) { me.ratings[x.pool] = x; }); me.admin = !!r.admin; me.fair = !!r.fair; me.mail = !!r.mail; me.prog = !!r.prog; me.pro = r.pro || null; me.proc = !!r.proc; me.iap = !!r.iap;
       noteAvatars([r.profile]);
@@ -7072,6 +7094,25 @@
 
   function mobileOs() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod|Android/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? (/Android/i.test(u) ? 'android' : 'ios') : ''; }
   var STORE = { ios: 'https://apps.apple.com/app/id6828439421', android: 'https://play.google.com/store/apps/details?id=com.kozyramedia.goldenchess' };
+  // ---- the website on a phone: a quiet bar at the top with the app in its store (the store's own link), closed for a
+  // week with its cross. Not in the app, not on a computer or a wide screen (CSS), not in a game, not in Safari on an
+  // iPhone: Apple's own banner shows there (the page's apple-itunes-app). Instagram's, TikTok's, Chrome's: ours
+  function appStrip() {
+    var os = mobileOs(), u = navigator.userAgent || '';
+    if (NATIVE.on || !os || !NETCFG || window.GC_PROTO) return;
+    if (os === 'ios' && /Version\/[\d.]+.*Safari\//.test(u) && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser/.test(u)) return;
+    var off = 0; try { off = +load('appStripOff', 0) || 0; } catch (e) { off = 0; }
+    if (Date.now() - off < 7 * 864e5) return;
+    var ios = os === 'ios', bar = h('div', { class: 'app-strip', id: 'app-strip', role: 'region', 'aria-label': T('getApp') });
+    bar.innerHTML = LOGO_SVG.replace(/id="([^"]+)"/g, 'id="$1-as"').replace(/url\(#([^)]+)\)/g, 'url(#$1-as)') +
+      '<span class="as-txt"><b>Joker Chess</b><span>' + esc(T(ios ? 'stripIos' : 'stripAndroid')) + '</span></span>';
+    var get = h('a', { class: 'as-get', id: 'app-strip-get', href: STORE[os], rel: 'noopener' }, esc(T(ios ? 'stripGetIos' : 'stripGetAndroid')));
+    get.addEventListener('click', function () { Track.event('app_strip', { act: 'store', os: os }); });
+    var x = h('button', { type: 'button', class: 'as-x', id: 'app-strip-x', 'aria-label': T('close') }, ICON.x);
+    x.addEventListener('click', function () { save('appStripOff', Date.now()); bar.remove(); Track.event('app_strip', { act: 'close', os: os }); });
+    bar.appendChild(get); bar.appendChild(x);
+    $('shell').insertBefore(bar, $('views'));
+  }
   // an invite opened in a phone's browser: open it in the app (one tap), or play right here. The app's own address
   // (goldenchess://auth?...) is the one the installed builds already answer to
   function askOpenInApp(kind, id) {
@@ -7168,22 +7209,30 @@
       mo.observe(pg, { childList: true });
     });
   }
+  // what waits for the opening scene to end (null: no scene playing)
+  var introWait = null;
+  function whenIntroOver(fn) { if (introWait) introWait.push(fn); else fn(); }
   function intro() {
     var el = $('intro'); if (!el) return;
     var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var want = NATIVE.on && !reduced && !navigator.webdriver && !AUTH_HASH.test(location.hash || '');
     if (!want) { el.remove(); return; }
     el.hidden = false; el.classList.add('run');
+    introWait = [];
     if (NATIVE.on) NATIVE.call('SplashScreen', 'hide', { fadeOutDuration: 150 }).catch(function () { /* no plugin */ });
     var done = false;
-    function end() { if (done) return; done = true; el.classList.add('out'); setTimeout(function () { el.remove(); }, 450); }
+    function end() {
+      if (done) return; done = true; el.classList.add('out'); setTimeout(function () { el.remove(); }, 450);
+      var w = introWait || []; introWait = null;
+      w.forEach(function (fn) { try { fn(); } catch (e) { /* the app goes on */ } });
+    }
     el.addEventListener('click', end);
     setTimeout(end, 2200);
   }
 
   // ------------------------------------------------------------------ boot
   function boot(hotData) {
-    applySettings(); applyLang(); nativeInit(); intro(); fitPages();
+    applySettings(); applyLang(); nativeInit(); intro(); appStrip(); fitPages();
     var saved = (hotData && hotData.game) || load('game', null), g = saved ? Game.restore(saved) : null;
     if (g) {
       game = g; view = game.records.length;
@@ -7207,11 +7256,12 @@
     clearShownReminders();
     setTimeout(planReminders, 1500);
     // notifications already allowed on this phone (Android 12 and older allow them unless turned off): the reminders
-    // are on without an ask; Settings turns them off
+    // are on without an ask; Settings turns them off. Not asked yet: asked as the app opens (firstRemindAsk)
     if (NATIVE.on && NATIVE.has('LocalNotifications') && settings.reminders == null) {
       NATIVE.call('LocalNotifications', 'checkPermissions').then(function (p) {
-        if (!p || p.display !== 'granted' || settings.reminders != null) return;
-        settings.reminders = true; saveSettings(); planReminders(); Track.event('reminders', { on: true, reason: 'allowed' });
+        if (settings.reminders != null || !p) return;
+        if (p.display === 'granted') { settings.reminders = true; saveSettings(); planReminders(); Track.event('reminders', { on: true, reason: 'allowed' }); noteAct('remind'); return; }
+        if (p.display === 'prompt' || p.display === 'prompt-with-rationale') firstRemindAsk();
       }, function () { /* asked after a game instead */ });
     }
     NATIVE.listen('LocalNotifications', 'localNotificationActionPerformed', function (e) {

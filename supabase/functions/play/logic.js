@@ -210,7 +210,8 @@ export function createLogic(opts) {
   }
   const settled = async (g, seen) => { try { return { game: await settle(g, seen) }; } catch (e) { if (e.code === 'conflict') return { game: e.extra }; throw e; } };
 
-  const ACT_KINDS = new Set(['open', 'bot', 'online', 'learn', 'local', 'friend']);
+  // (remind: the app's reminders are on: the owner counts the players the phone reminds)
+  const ACT_KINDS = new Set(['open', 'bot', 'online', 'learn', 'local', 'friend', 'remind']);
   const platformOf = (b) => (['ios', 'android', 'web'].includes(b && b.platform) ? b.platform : 'web');
 
   // ---- fair play (prototype, off unless opts.fair: the database needs supabase/pending/*_fair_play.sql first).
@@ -248,7 +249,9 @@ export function createLogic(opts) {
     // a guest who has since saved the account with an email (or Google) login
     if (guest !== null && prof.is_guest !== guest) prof = (await repo.setGuest(uid, guest)) || Object.assign(prof, { is_guest: guest });
     const [ratings, live, admin, proMode, stores] = await Promise.all([repo.getRatings(uid), repo.liveGame(uid), repo.isAdmin ? repo.isAdmin(uid) : false, repo.proMode ? repo.proMode() : null, repo.proStores ? repo.proStores() : null,
-      repo.touchSeen ? repo.touchSeen(uid) : null, repo.noteActivity ? repo.noteActivity(uid, platformOf(b), 'open').catch(() => null) : null]);
+      repo.touchSeen ? repo.touchSeen(uid) : null,
+      // rem: the app says its reminders are on (each open of the app: turned off, the day's row goes without it)
+      repo.noteActivity ? repo.noteActivity(uid, platformOf(b), 'open').then(() => (b && b.rem === true ? repo.noteActivity(uid, platformOf(b), 'remind') : null)).catch(() => null) : null]);
     // pro: Joker Pro, the paid tier, is shown to this player ('test': to the owner's accounts only, before it opens);
     // proc: the profiles carry who has Pro (pro_until, pro_founder), for the gold name others see
     const pro = proMode === 'on' ? 'on' : proMode === 'test' && admin ? 'test' : undefined;
@@ -261,7 +264,7 @@ export function createLogic(opts) {
   };
 
   // the day's activity of a player (the owner's retention numbers): what they did today, on which platform. The app sends
-  // each kind at most once a day; hello counts as 'open'.
+  // each kind at most once a day; hello counts as 'open' (and 'remind' when it says the reminders are on).
   A.act = async (uid, b) => {
     const what = String(b.what || '');
     if (!ACT_KINDS.has(what)) throw new Fail('bad_kind');

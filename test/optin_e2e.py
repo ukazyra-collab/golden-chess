@@ -204,14 +204,23 @@ async def main():
             ok('signing in again with the box ticked keeps the earlier no', ticked and back and opt_of(uidB) is False, [ticked, back, opt_of(uidB)])
             await ctx.close()
 
-            # ================= 3. the Android app, notifications not allowed yet: the reminders ask after the first game
+            # ================= 3. the Android app, notifications not allowed yet: the reminders ask as the app opens;
+            # "Not now" there is asked again after the first finished game
             ctx = await br.new_context(**phone)
             C = await open_page(ctx, 'C', native=True)
-            await C.wait_for_timeout(1800)
-            ok('app: nothing is asked or turned on at launch', await C.evaluate('__gc.settings.reminders == null && !__gc.dialogOpen'))
+            got = await wait_for(C, '__gc.dialogKind === "remind"', 4000)
+            ok('app: the reminders ask as the app opens, nothing turned on by itself', got and await C.evaluate('__gc.settings.reminders == null && !!document.getElementById("btn-remind-on")'), await C.evaluate('__gc.dialogKind'))
+            ok('app: no store bar inside the app', not await C.evaluate('!!document.getElementById("app-strip")'))
+            await C.evaluate('document.getElementById("btn-remind-later").click()')
+            ok('app: a tap at the moment the ask opens is not taken as an answer', await C.evaluate('__gc.dialogKind === "remind"'))
+            if SHOTS: await C.wait_for_timeout(700); await C.screenshot(path=SHOT_DIR + '/optin-remind-first.png')
+            await C.wait_for_timeout(800)
+            await C.click('#btn-remind-later')
+            ok('app: "Not now": closed, nothing asked of the phone', await wait_for(C, '!__gc.dialogOpen', 2000) and await C.evaluate('__gc.settings.reminders == null')
+               and not await C.evaluate('__capCalls.some(c => c[0] === "LocalNotifications" && c[1] === "requestPermissions")'))
             await one_game(C)
             got = await wait_for(C, '__gc.dialogKind === "remind"', 5000)
-            ok('app: after the first finished game, back on Play: the reminders ask', got and await C.evaluate('!!document.getElementById("btn-remind-on")'), await C.evaluate('__gc.dialogKind'))
+            ok('app: after the first finished game, back on Play: asked again', got and await C.evaluate('!!document.getElementById("btn-remind-on")'), await C.evaluate('__gc.dialogKind'))
             if SHOTS: await C.wait_for_timeout(700); await C.screenshot(path=SHOT_DIR + '/optin-remind-ask.png')
             await C.click('#btn-remind-on')
             ok('app: one tap asks the phone, reminders on', await wait_for(C, '__gc.settings.reminders === true', 4000) and await C.evaluate('__capCalls.some(c => c[0] === "LocalNotifications" && c[1] === "requestPermissions")'))
@@ -222,6 +231,15 @@ async def main():
             ok('app: Android reads every time: nothing comes up at once, the plan waits in the phone', ph['shown'] == [] and len(ph['pending']) >= 5, ph)
             await one_game(C); await C.wait_for_timeout(2500)
             ok('app: one ask is enough for a while (nothing after the next game)', not await C.evaluate('__gc.dialogOpen'), await C.evaluate('__gc.dialogKind'))
+            # the server is told the reminders are on (the owner's count) once the app talks to it: here a search online
+            # (left at once), then the next launch: nothing asked
+            await C.evaluate('__gc.startSeek("3+2", false)')
+            uidC = await wait_for(C, '!!(__gc.me && __gc.me.uid)', 8000) and await C.evaluate('__gc.me.uid')
+            await C.evaluate('__gc.closeDialog()'); await C.wait_for_timeout(300)
+            rows = admin('activity', uid=uidC) if uidC else []
+            ok('app: the day log says the reminders are on (android)', any('remind' in r['kinds'] and r['platform'] == 'android' for r in rows), [uidC, rows])
+            await C.reload(); await C.evaluate(HELPERS); await C.wait_for_timeout(1200)
+            ok('app, next launch: no ask', not await C.evaluate('__gc.dialogOpen'), await C.evaluate('__gc.dialogKind'))
             await ctx.close()
 
             # ================= 4. the Android app on a phone that already allows notifications (Android 12 and older)
@@ -259,6 +277,51 @@ async def main():
             n_sched = await E.evaluate('__capCalls.filter(c => c[0] === "LocalNotifications" && c[1] === "schedule").length')
             ok('iPhone: planned again when the app is left, and still nothing comes up at once', n_sched >= 3 and ph2['shown'] == [] and len(ph2['pending']) == len(ph['pending']), [n_sched, ph2['shown'], len(ph2['pending'])])
             ok('iPhone: back in the app, reminders already shown are taken off the phone\'s list', ph2['cleared'] >= 2, ph2['cleared'])
+            await ctx.close()
+
+            # ================= 6. the website on a phone: the app in its store, a quiet bar at the top (the store's own
+            # link); not in Safari on an iPhone (Apple's own banner: the page's apple-itunes-app), not on a computer
+            UA = {
+                'android': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36',
+                'instagram': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 356.0.0.21.107 (iPhone15,2; iOS 18_1; en_US; en; scale=3.00; 1179x2556; 652000000)',
+                'safari': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+                'ioschrome': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0.6723.90 Mobile/15E148 Safari/604.1',
+            }
+            strip = '''(() => { const b = document.getElementById("app-strip"); if (!b) return null; const r = b.getBoundingClientRect(), a = document.getElementById("app-strip-get");
+                return { top: Math.round(r.top), h: Math.round(r.height), shown: getComputedStyle(b).display !== "none", href: a.href, get: a.textContent, sub: b.querySelector(".as-txt span").textContent,
+                  wide: document.documentElement.scrollWidth > innerWidth, tab: !!document.querySelector("#tabbar .nav-item") }; })()'''
+            ctx = await br.new_context(**phone, user_agent=UA['android'])
+            F = await open_page(ctx, 'F')
+            s = await F.evaluate(strip)
+            ok('website, Android: the bar at the top: Google Play, "Install"', s and s['shown'] and s['top'] == 0 and 'play.google.com/store/apps/details?id=com.kozyramedia.goldenchess' in s['href'] and s['get'] == 'Install' and s['sub'] == 'Free on Google Play' and not s['wide'], s)
+            if SHOTS: await F.wait_for_timeout(700); await F.screenshot(path=SHOT_DIR + '/strip-android.png')
+            await F.evaluate('__gc.startGame({ mode: "local", color: "w", tc: "none" })'); await F.wait_for_timeout(400)
+            ok('website, Android: not over a game', not (await F.evaluate(strip))['shown'])
+            await F.evaluate('__gc.go("play")'); await F.wait_for_timeout(300)
+            await F.click('#app-strip-x')
+            ok('website, Android: the cross takes it away', not await F.evaluate('!!document.getElementById("app-strip")'))
+            await F.reload(); await F.wait_for_timeout(500)
+            ok('website, Android: and it stays away (a week)', not await F.evaluate('!!document.getElementById("app-strip")'))
+            await ctx.close()
+            ctx = await br.new_context(**phone, user_agent=UA['instagram'])
+            G = await open_page(ctx, 'G')
+            s = await G.evaluate(strip)
+            ok('website, iPhone in Instagram: the App Store, "Get"', s and s['shown'] and 'apps.apple.com/app/id6828439421' in s['href'] and s['get'] == 'Get' and s['sub'] == 'Free on the App Store', s)
+            if SHOTS: await G.wait_for_timeout(700); await G.screenshot(path=SHOT_DIR + '/strip-ios.png')
+            await ctx.close()
+            ctx = await br.new_context(**phone, user_agent=UA['ioschrome'])
+            G = await open_page(ctx, 'G2')
+            ok('website, Chrome on an iPhone: the bar too', bool(await G.evaluate(strip)))
+            await ctx.close()
+            ctx = await br.new_context(**phone, user_agent=UA['safari'])
+            G = await open_page(ctx, 'G3')
+            ok('website, Safari on an iPhone: no bar of ours (Apple shows its own)', await G.evaluate(strip) is None)
+            await ctx.close()
+            web = open(ROOT + '/dist/web/index.html').read()
+            ok('website: the page asks Safari for Apple\'s app banner', '<meta name="apple-itunes-app" content="app-id=6828439421">' in web)
+            ctx = await br.new_context(viewport={'width': 1280, 'height': 800})
+            G = await open_page(ctx, 'G4')
+            ok('website on a computer: no bar', await G.evaluate(strip) is None)
             await ctx.close()
             await br.close()
     finally:

@@ -623,6 +623,15 @@ r = await call(A, { action: 'act', what: 'drop table' });
 check('act: unknown kind refused', r.body.error === 'bad_kind', r.body);
 { const act = await inspect.activity(A);
   check('act: one row a day, open and bot once each, the platform', act.length === 1 && act[0].platform === 'ios' && act[0].kinds.join() === 'open,bot', act); }
+// the app's reminders: hello says they are on (the day's row gets 'remind', once), or the app notes them when turned on
+await ok(A, { action: 'hello', platform: 'ios', rem: true });
+await ok(A, { action: 'hello', platform: 'ios', rem: true });
+await ok(A, { action: 'act', what: 'remind', platform: 'ios' });
+{ const act = await inspect.activity(A);
+  check('act: reminders on noted once in the day\'s row', act.length === 1 && act[0].kinds.join() === 'open,bot,remind', act); }
+await ok(B, { action: 'hello', platform: 'android', rem: 'yes' });
+{ const act = await inspect.activity(B);
+  check('act: only a real yes counts as reminders on', act.every((x) => !x.kinds.includes('remind')), act); }
 
 // ---- fair play (prototype): the time each move took, the device's away counts, reports, the owner's decision
 if (FAIR) { // (GC_FAIR=off: the release config, fair play off and its migration not applied)

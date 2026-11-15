@@ -75,7 +75,9 @@ const TO_HTTPS = '<script>(function(){var h=location.hostname,p=location.pathnam
   'if(!n){go();return}'+
   'try{Promise.resolve(C.nativePromise("App","getInfo",{})).then(function(i){var v=String(i&&i.version||"").split(".");if(+v[0]>1||(+v[0]===1&&+v[1]>=3))go()},function(){})}catch(e){}return}'+
   'if(location.protocol==="http:"&&/(^|\\.)joker-chess\\.com$/.test(h))location.replace("https://"+h+p)})()</script>';
+// apple-itunes-app: Safari on an iPhone shows Apple's own bar with the app (app.js shows its own bar everywhere else)
 const webHead = TO_HTTPS + '<title>Joker Chess</title><meta name="description" content="' + DESC + '"><meta name="theme-color" content="#2a2f2d"><link rel="canonical" href="' + SITE + '">' +
+  '<meta name="apple-itunes-app" content="app-id=6828439421">' +
   '<link rel="icon" href="' + ICON + '"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="privacy-policy" href="privacy.html">' +
   '<meta property="og:title" content="Joker Chess"><meta property="og:description" content="' + DESC + '">' +
   '<meta property="og:type" content="website"><meta property="og:url" content="' + SITE + '"><meta property="og:image" content="' + SITE + 'og.png?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
