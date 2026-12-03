@@ -1,0 +1,90 @@
+[
+ {
+  "i": 78,
+  "id": "A19_negotiate",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that help you walk into a negotiation prepared. Swipe and copy the ones you need.",
+  "date": "Dec 31, 2026",
+  "time": "5:00 AM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8/",
+  "replaces_old": false
+ },
+ {
+  "i": 79,
+  "id": "J22_newyear",
+  "kind": "joke",
+  "n": 1,
+  "text": "Every January we promise to read the code before we accept it. How long did your resolution last?",
+  "date": "Dec 31, 2026",
+  "time": "1:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8/",
+  "replaces_old": false
+ },
+ {
+  "i": 80,
+  "id": "A28_mistakes",
+  "kind": "list",
+  "n": 10,
+  "text": "Most bad answers from Claude come from a few habits. Swipe for eight mistakes we used to make.",
+  "date": "Dec 31, 2026",
+  "time": "9:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8/",
+  "replaces_old": false
+ },
+ {
+  "i": 14,
+  "id": "F09_limit",
+  "kind": "list",
+  "n": 10,
+  "text": "Your Claude limit lasts longer when you change a few habits. Swipe for eight of them and count how many you already have.",
+  "date": "Dec 9, 2026",
+  "time": "9:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8v2/",
+  "replaces_old": true
+ },
+ {
+  "i": 18,
+  "id": "F07_files",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude can hand you real files, not just text. Swipe for eight files we ask it to make.",
+  "date": "Dec 11, 2026",
+  "time": "5:00 AM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8v2/",
+  "replaces_old": true
+ },
+ {
+  "i": 26,
+  "id": "F11_models",
+  "kind": "list",
+  "n": 10,
+  "text": "The right Claude model saves your limit and your time. Swipe through eight everyday jobs and the model we pick for each.",
+  "date": "Dec 13, 2026",
+  "time": "9:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8v2/",
+  "replaces_old": true
+ },
+ {
+  "i": 35,
+  "id": "F10_privacy",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude remembers more than most people think. Swipe for eight switches that decide what it keeps.",
+  "date": "Dec 16, 2026",
+  "time": "9:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8v2/",
+  "replaces_old": true
+ },
+ {
+  "i": 50,
+  "id": "F12_projects",
+  "kind": "list",
+  "n": 10,
+  "text": "If you paste the same background into every chat, a project fixes it. Swipe for eight projects we'd set up first.",
+  "date": "Dec 21, 2026",
+  "time": "9:00 PM",
+  "base": "https://raw.githubusercontent.com/ukazyra-collab/golden-chess/tmp-aim-posts-set8/p8v2/",
+  "replaces_old": true
+ }
+]
