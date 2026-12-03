@@ -1,0 +1,755 @@
+[
+ {
+  "i": 1,
+  "id": "J11_offer",
+  "kind": "joke",
+  "n": 1,
+  "text": "We said thanks, and Claude offered three more things. What's the best \"would you like me to\" you've had?",
+  "date": "Dec 5, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 2,
+  "id": "F03_skills",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code ships with skills most people never call. Swipe through eight of them and count how many you've used.",
+  "date": "Dec 5, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 3,
+  "id": "A15_answers",
+  "kind": "list",
+  "n": 10,
+  "text": "Small changes to how you ask make Claude's answers much better. Swipe for eight we use every day.",
+  "date": "Dec 6, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 4,
+  "id": "Q17_read",
+  "kind": "poll",
+  "q": "Do you read every line Claude Code writes?",
+  "opts": [
+   "Every line",
+   "I trust it"
+  ],
+  "date": "Dec 6, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 5,
+  "id": "B16_codebase",
+  "kind": "list",
+  "n": 10,
+  "text": "Opening someone else's project is easier with Claude Code. Swipe for eight prompts we use on day one.",
+  "date": "Dec 6, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 6,
+  "id": "F06_settings",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude has settings that change how it works for you. Swipe through all eight and count how many you've opened.",
+  "date": "Dec 7, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 7,
+  "id": "J12_3am",
+  "kind": "joke",
+  "n": 1,
+  "text": "It was one last prompt at 11 PM. Then it was 3 AM. What time did you close Claude Code last night?",
+  "date": "Dec 7, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 8,
+  "id": "A20_emails",
+  "kind": "list",
+  "n": 10,
+  "text": "Every inbox has the email we keep avoiding. Swipe for eight prompts that write them for us.",
+  "date": "Dec 7, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 9,
+  "id": "F01_multitask",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight Claude Code commands for running more than one job at a time. Swipe through and count how many you've tried.",
+  "date": "Dec 8, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 10,
+  "id": "Q18_tried",
+  "kind": "poll",
+  "q": "Have you tried Claude Code yet?",
+  "opts": [
+   "Yes",
+   "Not yet"
+  ],
+  "date": "Dec 8, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 11,
+  "id": "A07_documents",
+  "kind": "list",
+  "n": 10,
+  "text": "Long documents take minutes with Claude, not hours. Swipe for eight prompts we use to read them.",
+  "date": "Dec 8, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 12,
+  "id": "B11_plan",
+  "kind": "list",
+  "n": 10,
+  "text": "The best Claude Code sessions start with a plan, not code. Swipe for eight prompts we use to plan a feature.",
+  "date": "Dec 9, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 13,
+  "id": "J13_accept",
+  "kind": "joke",
+  "n": 1,
+  "text": "We accepted thirty edited files without reading one. Be honest, when did you last read the whole diff?",
+  "date": "Dec 9, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 14,
+  "id": "F09_limit",
+  "kind": "list",
+  "n": 10,
+  "text": "Your Claude limit lasts longer when you change a few habits. Swipe for eight of them and count how many you already have.",
+  "date": "Dec 9, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 15,
+  "id": "A02_travel",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we use to plan a trip without twenty open tabs. Swipe and copy the ones you like.",
+  "date": "Dec 10, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 16,
+  "id": "Q19_plan",
+  "kind": "poll",
+  "q": "Do you plan before Claude Code builds?",
+  "opts": [
+   "Plan first",
+   "Just build"
+  ],
+  "date": "Dec 10, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 17,
+  "id": "B15_claudemd",
+  "kind": "list",
+  "n": 10,
+  "text": "CLAUDE.md is the cheapest way to make Claude Code better. Swipe for eight lines we put in ours.",
+  "date": "Dec 10, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 18,
+  "id": "F07_files",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude can hand you real files, not just text. Swipe for eight files we ask it to make.",
+  "date": "Dec 11, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 19,
+  "id": "J14_blame",
+  "kind": "joke",
+  "n": 1,
+  "text": "Our standup update today. Claude broke the build, and we clicked Accept. Who takes the blame on your team?",
+  "date": "Dec 11, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 20,
+  "id": "A06_decisions",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we use when a decision keeps us up at night. Swipe and copy the ones you need.",
+  "date": "Dec 11, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 21,
+  "id": "F02_yours",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight Claude Code commands that make the terminal feel like yours. Swipe through and count how many you've set up.",
+  "date": "Dec 12, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 22,
+  "id": "A11_ideas",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that get Claude to think wider than the first idea. Swipe and copy the ones you like.",
+  "date": "Dec 12, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 23,
+  "id": "B02_tests",
+  "kind": "list",
+  "n": 10,
+  "text": "Tests are where Claude Code saves us the most time. Swipe for eight prompts we use to write them.",
+  "date": "Dec 12, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 24,
+  "id": "A09_sheets",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that make spreadsheets less painful. Swipe and copy the ones you need.",
+  "date": "Dec 13, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 25,
+  "id": "Q20_model",
+  "kind": "poll",
+  "q": "Opus or Sonnet for everyday work?",
+  "opts": [
+   "Opus",
+   "Sonnet"
+  ],
+  "date": "Dec 13, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 26,
+  "id": "F11_models",
+  "kind": "list",
+  "n": 10,
+  "text": "The right Claude model saves your limit and your time. Swipe through eight everyday jobs and the model we pick for each.",
+  "date": "Dec 13, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 27,
+  "id": "B01_site",
+  "kind": "list",
+  "n": 10,
+  "text": "You can build a real website with Claude Code without knowing how to code. Swipe for the eight prompts we'd use.",
+  "date": "Dec 14, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 28,
+  "id": "J15_please",
+  "kind": "joke",
+  "n": 1,
+  "text": "We still say please and thank you to Claude, just in case. Do you say thank you to your AI?",
+  "date": "Dec 14, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 29,
+  "id": "A10_research",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude is a better researcher when you ask the right way. Swipe for eight prompts we use.",
+  "date": "Dec 14, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 30,
+  "id": "F04_control",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight Claude Code commands that keep you in charge of what it does. Swipe through and count how many you use.",
+  "date": "Dec 15, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 31,
+  "id": "Q21_memory",
+  "kind": "poll",
+  "q": "Is Claude's memory on for you?",
+  "opts": [
+   "On",
+   "Off"
+  ],
+  "date": "Dec 15, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 32,
+  "id": "A05_jobs",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we'd use if we were looking for a job tomorrow. Swipe and copy the ones you need.",
+  "date": "Dec 15, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 33,
+  "id": "B14_mistakes",
+  "kind": "list",
+  "n": 10,
+  "text": "Most Claude Code frustration comes from the same few habits. Swipe for eight mistakes we see beginners make.",
+  "date": "Dec 16, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 34,
+  "id": "J16_midsentence",
+  "kind": "joke",
+  "n": 1,
+  "text": "Claude ran out of limit one word before the answer. Where did your last session stop?",
+  "date": "Dec 16, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 35,
+  "id": "F10_privacy",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude remembers more than most people think. Swipe for eight switches that decide what it keeps.",
+  "date": "Dec 16, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 36,
+  "id": "A08_slides",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that make your next talk easier to give. Swipe and copy the ones you like.",
+  "date": "Dec 17, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 37,
+  "id": "Q22_voice",
+  "kind": "poll",
+  "q": "Do you talk to Claude or type?",
+  "opts": [
+   "I talk",
+   "I type"
+  ],
+  "date": "Dec 17, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 38,
+  "id": "B12_automate",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code isn't only for programmers. Swipe for eight boring tasks we hand to it.",
+  "date": "Dec 17, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 39,
+  "id": "A01_holidays",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that take the stress out of the holidays. Swipe and copy the ones you like.",
+  "date": "Dec 18, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 40,
+  "id": "J17_longprompt",
+  "kind": "joke",
+  "n": 1,
+  "text": "We wrote a six-hundred-word prompt for twelve lines of code. What's your longest prompt for the smallest job?",
+  "date": "Dec 18, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 41,
+  "id": "F05_whatwhen",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code has a fix for each of these eight annoyances. Swipe to see which feature solves which one.",
+  "date": "Dec 18, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 42,
+  "id": "A12_posts",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we use to write posts people actually read. Swipe and copy the ones you like.",
+  "date": "Dec 19, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 43,
+  "id": "J21_name",
+  "kind": "joke",
+  "n": 1,
+  "text": "We almost sent \"Dear [Name]\" to forty people this morning. Ever sent a placeholder by accident?",
+  "date": "Dec 19, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 44,
+  "id": "B04_git",
+  "kind": "list",
+  "n": 10,
+  "text": "Git is easier when Claude Code handles the commands. Swipe for eight prompts we use every day.",
+  "date": "Dec 19, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 45,
+  "id": "F08_mac",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude on a Mac opens over any app with a double tap. Swipe for eight quick entry tricks and count how many you use.",
+  "date": "Dec 20, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 46,
+  "id": "Q23_prod",
+  "kind": "poll",
+  "q": "Would you let Claude Code push to production?",
+  "opts": [
+   "Yes",
+   "Never"
+  ],
+  "date": "Dec 20, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 47,
+  "id": "A13_language",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude is a patient language partner that never gets tired. Swipe for eight prompts we'd use to learn a language.",
+  "date": "Dec 20, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 48,
+  "id": "B06_ui",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code can make an app look finished, not just work. Swipe for eight prompts we use for polish.",
+  "date": "Dec 21, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 49,
+  "id": "A21_start",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude can't do your task for you, but it can make it easier to start. Swipe for eight prompts we use.",
+  "date": "Dec 21, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 50,
+  "id": "F12_projects",
+  "kind": "list",
+  "n": 10,
+  "text": "If you paste the same background into every chat, a project fixes it. Swipe for eight projects we'd set up first.",
+  "date": "Dec 21, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 51,
+  "id": "A24_toast",
+  "kind": "list",
+  "n": 10,
+  "text": "Holiday dinners come with toasts. Swipe for eight prompts that make yours easy to give.",
+  "date": "Dec 22, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 52,
+  "id": "J18_20min",
+  "kind": "joke",
+  "n": 1,
+  "text": "Claude Code said it was a twenty-minute app. We're on day four. How long did your quick project really take?",
+  "date": "Dec 22, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 53,
+  "id": "B03_cleanup",
+  "kind": "list",
+  "n": 10,
+  "text": "Messy code slows down everything you build next. Swipe for eight prompts we use to clean it up.",
+  "date": "Dec 22, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 54,
+  "id": "A14_managers",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that make the people side of managing easier. Swipe and copy the ones you need.",
+  "date": "Dec 23, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 55,
+  "id": "Q25_holiday",
+  "kind": "poll",
+  "q": "Coding over the holidays?",
+  "opts": [
+   "Yes, with Claude",
+   "No screens"
+  ],
+  "date": "Dec 23, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 56,
+  "id": "B05_speed",
+  "kind": "list",
+  "n": 10,
+  "text": "A slow app loses people before they see anything. Swipe for eight prompts we use to speed things up.",
+  "date": "Dec 23, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 57,
+  "id": "A25_photos",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude can read photos and screenshots, not just text. Swipe for eight things we ask it to do with a picture.",
+  "date": "Dec 24, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 58,
+  "id": "J19_todo",
+  "kind": "joke",
+  "n": 1,
+  "text": "Claude Code finished the feature and left us six TODO comments. How many TODOs are in your project right now?",
+  "date": "Dec 24, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 59,
+  "id": "A26_formats",
+  "kind": "list",
+  "n": 10,
+  "text": "The same answer is more useful in the right format. Swipe for eight formats we ask Claude for.",
+  "date": "Dec 24, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 60,
+  "id": "B13_api",
+  "kind": "list",
+  "n": 10,
+  "text": "Connecting an API used to take a day. Swipe for eight Claude Code prompts we use to do it much faster.",
+  "date": "Dec 25, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 61,
+  "id": "Q24_chats",
+  "kind": "poll",
+  "q": "One long chat, or a new chat for each task?",
+  "opts": [
+   "One long chat",
+   "New chat each time"
+  ],
+  "date": "Dec 25, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 62,
+  "id": "A22_youtube",
+  "kind": "list",
+  "n": 10,
+  "text": "We use Claude on our own channel every week. Swipe for eight prompts that help with each video.",
+  "date": "Dec 25, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 63,
+  "id": "B08_security",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code can find security holes before anyone else does. Swipe for eight prompts we run before every release.",
+  "date": "Dec 26, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 64,
+  "id": "J20_logs",
+  "kind": "joke",
+  "n": 1,
+  "text": "Claude Code debugs the way we do, one log at a time. What's the most logs you've found after a fix?",
+  "date": "Dec 26, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 65,
+  "id": "A17_copy",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we use to write copy that people actually click. Swipe and copy the ones you like.",
+  "date": "Dec 26, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 66,
+  "id": "A04_yearreview",
+  "kind": "list",
+  "n": 10,
+  "text": "Before you plan next year, look back at this one. Swipe for eight prompts we use for our year review.",
+  "date": "Dec 27, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 67,
+  "id": "Q27_sources",
+  "kind": "poll",
+  "q": "Do you check Claude's sources?",
+  "opts": [
+   "Always",
+   "Rarely"
+  ],
+  "date": "Dec 27, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 68,
+  "id": "B07_docs",
+  "kind": "list",
+  "n": 10,
+  "text": "Nobody likes writing docs, but everyone needs them. Swipe for eight prompts we use to get them done.",
+  "date": "Dec 27, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 69,
+  "id": "A16_business",
+  "kind": "list",
+  "n": 10,
+  "text": "Before you build it, test it in a chat. Swipe for eight prompts we use on every new idea.",
+  "date": "Dec 28, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 70,
+  "id": "J23_sorry",
+  "kind": "joke",
+  "n": 1,
+  "text": "Claude apologized and sent the same code again. How many times has that happened to you?",
+  "date": "Dec 28, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 71,
+  "id": "B10_data",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude Code is great with data, even if you're not a programmer. Swipe for eight prompts we use.",
+  "date": "Dec 28, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 72,
+  "id": "A03_goals",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that turn New Year goals into a plan you'll keep. Swipe and copy the ones you like.",
+  "date": "Dec 29, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 73,
+  "id": "A27_learncode",
+  "kind": "list",
+  "n": 10,
+  "text": "Claude is a patient coding teacher if you ask it to teach. Swipe for eight prompts we'd use to learn from scratch.",
+  "date": "Dec 29, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 74,
+  "id": "A23_freelance",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that handle the parts of freelancing nobody enjoys. Swipe and copy the ones you need.",
+  "date": "Dec 29, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 75,
+  "id": "B09_deploy",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts we run in Claude Code before anything goes live. Swipe and copy the ones you need.",
+  "date": "Dec 30, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 76,
+  "id": "Q26_year",
+  "kind": "poll",
+  "q": "Did Claude save you time this year?",
+  "opts": [
+   "Hours every week",
+   "Not really"
+  ],
+  "date": "Dec 30, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 77,
+  "id": "A18_week",
+  "kind": "list",
+  "n": 10,
+  "text": "Ten minutes on Sunday saves hours during the week. Swipe for eight prompts we use to plan ours.",
+  "date": "Dec 30, 2026",
+  "time": "9:00 PM"
+ },
+ {
+  "i": 78,
+  "id": "A19_negotiate",
+  "kind": "list",
+  "n": 10,
+  "text": "Eight prompts that help you walk into a negotiation prepared. Swipe and copy the ones you need.",
+  "date": "Dec 31, 2026",
+  "time": "5:00 AM"
+ },
+ {
+  "i": 79,
+  "id": "J22_newyear",
+  "kind": "joke",
+  "n": 1,
+  "text": "Every January we promise to read the code before we accept it. How long did your resolution last?",
+  "date": "Dec 31, 2026",
+  "time": "1:00 PM"
+ },
+ {
+  "i": 80,
+  "id": "A28_mistakes",
+  "kind": "list",
+  "n": 10,
+  "text": "Most bad answers from Claude come from a few habits. Swipe for eight mistakes we used to make.",
+  "date": "Dec 31, 2026",
+  "time": "9:00 PM"
+ }
+]
